@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>deecaffee — slow moments. bold taste.</title>
+<meta name="description" content="deecaffee is a slow-brewed coffeehouse and kitchen. royal blue calm, deep espresso warmth, bold editorial taste. reserve your table, explore the menu, or drop by for a quiet cup.">
+<meta name="theme-color" content="#151022">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EEE0;
+    --cream-deep:#EAE1CC;
+    --espresso:#211710;
+    --espresso-soft:#332419;
+    --royal:#26399B;
+    --royal-bright:#3F5BD9;
+    --royal-deep:#141C46;
+    --gold:#C7A567;
+    --gold-soft:#DFC796;
+    --ink:#1A1410;
+    --line: rgba(199,165,103,0.35);
+    --radius: 2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--espresso);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--royal);color:var(--cream);}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:lowercase;
+    color:var(--royal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);display:inline-block;}
+
+  h1,h2,h3,.serif{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  .lowercase{text-transform:lowercase;}
+  .wide{letter-spacing:0.18em;}
+
+  .container{
+    max-width:1280px;
+    margin:0 auto;
+    padding:0 48px;
+  }
+  @media(max-width:768px){ .container{padding:0 22px;} }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(244,238,224,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:background .4s ease;
+  }
+  .nav-wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 48px;
+    max-width:1280px;margin:0 auto;
+  }
+  @media(max-width:768px){ .nav-wrap{padding:16px 22px;} }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:22px;
+    letter-spacing:0.02em;
+    color:var(--espresso);
+  }
+  .logo span{color:var(--royal);}
+  nav.links{display:flex;gap:38px;font-size:13px;letter-spacing:0.14em;}
+  nav.links a{
+    position:relative;padding-bottom:4px;
+    text-transform:lowercase;
+    color:var(--espresso-soft);
+    transition:color .25s;
+  }
+  nav.links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--royal);transition:width .3s ease;
+  }
+  nav.links a:hover{color:var(--royal);}
+  nav.links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:22px;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:0.16em;text-transform:lowercase;
+    padding:13px 26px;border:1px solid var(--espresso);
+    background:transparent;cursor:pointer;
+    transition:all .3s ease;
+    display:inline-block;
+  }
+  .btn:hover{background:var(--espresso);color:var(--cream);}
+  .btn-royal{
+    background:var(--royal);border-color:var(--royal);color:var(--cream);
+  }
+  .btn-royal:hover{background:var(--royal-deep);border-color:var(--royal-deep);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:22px;height:1px;background:var(--espresso);}
+  @media(max-width:900px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .nav-right .btn:not(.burger-btn){display:none;}
+  }
+
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--espresso);z-index:200;
+    display:flex;flex-direction:column;justify-content:center;gap:28px;
+    padding:48px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{color:var(--cream);font-family:'Fraunces',serif;font-style:italic;font-size:32px;}
+  .mobile-close{position:absolute;top:24px;right:28px;background:none;border:none;color:var(--cream);font-size:26px;cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding:150px 48px 80px;
+    background:
+      radial-gradient(ellipse at 78% 30%, rgba(63,91,217,0.16), transparent 55%),
+      var(--cream);
+    position:relative;
+  }
+  @media(max-width:768px){ .hero{padding:130px 22px 60px;flex-direction:column;} }
+  .hero-grid{
+    max-width:1280px;margin:0 auto;
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;width:100%;
+  }
+  @media(max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero-headline{
+    font-size:clamp(48px,7vw,92px);
+    line-height:0.98;
+    font-weight:500;
+    color:var(--espresso);
+  }
+  .hero-headline em{
+    font-style:italic;font-weight:400;color:var(--royal);display:block;
+  }
+  .hero-sub{
+    font-size:16px;letter-spacing:0.04em;color:var(--espresso-soft);
+    margin:26px 0 38px;max-width:420px;
+  }
+  .hero-cta-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+  .hero-note{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--espresso-soft);
+    letter-spacing:0.05em;
+  }
+
+  /* floating rotating cup */
+  .cup-stage{
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    perspective:1400px;
+  }
+  .cup-glow{
+    position:absolute;width:82%;aspect-ratio:1/1;border-radius:50%;
+    background:radial-gradient(circle, rgba(63,91,217,0.30) 0%, rgba(63,91,217,0.06) 55%, transparent 75%);
+    filter:blur(6px);
+    animation:pulse 6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);opacity:0.9;}
+    50%{transform:scale(1.08);opacity:1;}
+  }
+  .cup-ring{
+    position:absolute;width:70%;aspect-ratio:1/1;border-radius:50%;
+    border:1px solid var(--gold-soft);opacity:0.5;
+    animation:spinring 30s linear infinite;
+  }
+  @keyframes spinring{ to{ transform:rotate(360deg);} }
+  .cup-figure{
+    position:relative;width:64%;
+    transform-style:preserve-3d;
+    animation:floatRotate 9s ease-in-out infinite;
+    filter:drop-shadow(0 30px 40px rgba(20,28,70,0.35));
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.5);
+  }
+  .cup-figure img{width:100%;}
+  @keyframes floatRotate{
+    0%{ transform:translateY(0) rotateY(0deg) rotateZ(0deg); }
+    25%{ transform:translateY(-16px) rotateY(90deg) rotateZ(0.5deg); }
+    50%{ transform:translateY(0) rotateY(180deg) rotateZ(0deg); }
+    75%{ transform:translateY(-16px) rotateY(270deg) rotateZ(-0.5deg); }
+    100%{ transform:translateY(0) rotateY(360deg) rotateZ(0deg); }
+  }
+  @media(prefers-reduced-motion: reduce){
+    .cup-figure,.cup-glow,.cup-ring{animation:none;}
+  }
+  .cup-caption{
+    position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.18em;
+    color:var(--espresso-soft);white-space:nowrap;
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:120px 0;}
+  @media(max-width:768px){ section{padding:80px 0;} }
+  .section-head{max-width:640px;margin-bottom:64px;}
+  .section-title{font-size:clamp(32px,4vw,52px);margin-top:16px;}
+  .divider{height:1px;background:var(--line);width:100%;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--espresso);color:var(--cream);}
+  .about .eyebrow{color:var(--gold-soft);}
+  .about .eyebrow::before{background:var(--gold-soft);}
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;
+  }
+  @media(max-width:900px){ .about-grid{grid-template-columns:1fr;gap:40px;} }
+  .about-lines{display:flex;flex-direction:column;gap:34px;}
+  .about-line{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+    font-size:clamp(22px,2.6vw,32px);line-height:1.35;
+    color:var(--cream-deep);
+    border-left:2px solid var(--gold);padding-left:24px;
+  }
+  .about-images{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  }
+  .about-images img{
+    width:100%;height:100%;object-fit:cover;border-radius:2px;
+  }
+  .about-images .tall{grid-row:span 2;aspect-ratio:0.72;}
+  .about-images .wide{aspect-ratio:1;}
+
+  /* ---------- MENU ---------- */
+  .menu{background:var(--cream);}
+  .menu-tabs{
+    display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:50px;
+    flex-wrap:wrap;
+  }
+  .menu-tab{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;
+    text-transform:lowercase;padding:16px 30px 16px 0;margin-right:30px;
+    background:none;border:none;cursor:pointer;color:var(--espresso-soft);
+    border-bottom:2px solid transparent;transition:.25s;
+  }
+  .menu-tab.active{color:var(--royal);border-color:var(--royal);}
+  .menu-panel{display:none;}
+  .menu-panel.active{display:block;animation:fadeUp .5s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+  .menu-list{display:flex;flex-direction:column;}
+  .menu-item{
+    display:grid;grid-template-columns:88px 1fr auto;gap:26px;align-items:center;
+    padding:26px 0;border-bottom:1px solid var(--line);
+  }
+  @media(max-width:640px){
+    .menu-item{grid-template-columns:60px 1fr auto;gap:16px;}
+  }
+  .menu-item img{
+    width:88px;height:88px;object-fit:cover;border-radius:50%;
+    border:1px solid var(--gold-soft);
+  }
+  @media(max-width:640px){ .menu-item img{width:60px;height:60px;} }
+  .menu-item-name{
+    font-family:'Fraunces',serif;font-size:20px;font-weight:500;
+    text-transform:lowercase;
+  }
+  .menu-item-desc{
+    font-size:13px;color:var(--espresso-soft);margin-top:6px;max-width:440px;
+  }
+  .menu-item-price{
+    font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--royal);
+    white-space:nowrap;
+  }
+
+  /* ---------- SPACES / GALLERY ---------- */
+  .spaces{background:var(--cream-deep);}
+  .spaces-grid{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:16px;
+  }
+  @media(max-width:900px){ .spaces-grid{grid-template-columns:1fr;} }
+  .spaces-grid .main-shot{aspect-ratio:1.1;overflow:hidden;border-radius:2px;position:relative;}
+  .spaces-grid .side-col{display:flex;flex-direction:column;gap:16px;}
+  .spaces-grid .side-col > div{aspect-ratio:1.55;overflow:hidden;border-radius:2px;position:relative;}
+  .spaces-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .spaces-grid > div:hover img, .spaces-grid .side-col>div:hover img{transform:scale(1.06);}
+  .shot-tag{
+    position:absolute;left:18px;bottom:18px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;
+    color:#fff;background:rgba(20,20,20,0.45);padding:6px 12px;backdrop-filter:blur(4px);
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--espresso);color:var(--cream);}
+  .reviews .eyebrow{color:var(--gold-soft);}
+  .reviews .eyebrow::before{background:var(--gold-soft);}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.12);}
+  @media(max-width:900px){ .review-grid{grid-template-columns:1fr;} }
+  .review-card{background:var(--espresso);padding:38px 32px;}
+  .stars{color:var(--gold);font-size:14px;letter-spacing:3px;margin-bottom:18px;}
+  .review-text{font-family:'Fraunces',serif;font-style:italic;font-size:18px;line-height:1.5;color:var(--cream-deep);}
+  .review-who{margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--gold-soft);}
+
+  /* ---------- LOYALTY / BLOG ---------- */
+  .split-cta{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(max-width:900px){ .split-cta{grid-template-columns:1fr;} }
+  .split-panel{background:var(--cream);padding:64px 52px;}
+  @media(max-width:768px){ .split-panel{padding:44px 26px;} }
+  .split-panel.royal{background:var(--royal-deep);color:var(--cream);}
+  .split-panel.royal .eyebrow{color:var(--gold-soft);}
+  .split-panel.royal .eyebrow::before{background:var(--gold-soft);}
+  .split-panel h3{font-size:30px;margin:16px 0 14px;}
+  .split-panel p{font-size:14px;color:var(--espresso-soft);max-width:380px;margin-bottom:26px;}
+  .split-panel.royal p{color:rgba(244,238,224,0.75);}
+  .loyalty-tiers{display:flex;gap:14px;margin-bottom:26px;flex-wrap:wrap;}
+  .tier{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;
+    border:1px solid rgba(244,238,224,0.35);padding:8px 14px;color:var(--cream-deep);
+  }
+
+  /* ---------- BOOKING BAND ---------- */
+  .booking{
+    background:var(--royal);color:var(--cream);
+    padding:90px 0;text-align:center;
+  }
+  .booking .eyebrow{justify-content:center;color:var(--gold-soft);}
+  .booking .eyebrow::before{background:var(--gold-soft);}
+  .booking h2{font-size:clamp(30px,4vw,50px);margin:18px 0 30px;font-style:italic;font-weight:400;}
+  .book-form{
+    display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:720px;margin:0 auto;
+  }
+  .book-form input, .book-form select{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.05em;
+    background:transparent;border:1px solid rgba(244,238,224,0.4);color:var(--cream);
+    padding:14px 16px;min-width:150px;flex:1;
+  }
+  .book-form input::placeholder{color:rgba(244,238,224,0.55);}
+  .book-form button{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;
+    background:var(--cream);color:var(--royal-deep);border:1px solid var(--cream);
+    padding:14px 30px;cursor:pointer;text-transform:lowercase;transition:.25s;
+  }
+  .book-form button:hover{background:var(--gold);border-color:var(--gold);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--espresso);color:var(--cream-deep);padding:90px 0 30px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:60px;
+    border-bottom:1px solid rgba(244,238,224,0.14);
+  }
+  @media(max-width:900px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:560px){ .footer-grid{grid-template-columns:1fr;} }
+  .footer-logo{font-family:'Fraunces',serif;font-style:italic;font-size:26px;color:var(--cream);margin-bottom:16px;}
+  .footer-col h4{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.16em;
+    text-transform:lowercase;color:var(--gold-soft);margin-bottom:18px;
+  }
+  .footer-col p, .footer-col a{
+    font-size:13px;color:rgba(244,238,224,0.7);line-height:2;display:block;
+  }
+  .hours-row{display:flex;justify-content:space-between;font-size:13px;color:rgba(244,238,224,0.7);padding:3px 0;}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;
+    margin-bottom:16px;padding:7px 14px;border:1px solid rgba(244,238,224,0.25);
+  }
+  .status-dot{width:7px;height:7px;border-radius:50%;background:#5FBF6B;}
+  .status-dot.closed{background:#C86B5B;}
+  .map-frame{width:100%;height:150px;border:0;filter:grayscale(0.3) contrast(1.05);margin-top:14px;border-radius:2px;}
+  .newsletter-form{display:flex;border-bottom:1px solid rgba(244,238,224,0.35);margin-top:8px;}
+  .newsletter-form input{
+    flex:1;background:none;border:none;color:var(--cream);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;padding:12px 0;
+  }
+  .newsletter-form input::placeholder{color:rgba(244,238,224,0.4);}
+  .newsletter-form button{
+    background:none;border:none;color:var(--gold-soft);cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.1em;
+  }
+  .socials{display:flex;gap:16px;margin-top:22px;}
+  .socials a{
+    width:36px;height:36px;border:1px solid rgba(244,238,224,0.3);
+    display:flex;align-items:center;justify-content:center;font-size:13px;
+    border-radius:50%;transition:.25s;
+  }
+  .socials a:hover{background:var(--royal);border-color:var(--royal);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;padding-top:26px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(244,238,224,0.45);
+    flex-wrap:wrap;gap:10px;
+  }
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">dee<span>caffee</span></div>
+    <nav class="links">
+      <a href="#menu">menu</a>
+      <a href="#about">about</a>
+      <a href="#spaces">spaces</a>
+      <a href="#loyalty">loyalty</a>
+      <a href="#footer">visit</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#reserve" class="btn btn-royal">reserve your table</a>
+      <button class="burger" id="burgerBtn" aria-label="open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="#menu">menu</a>
+  <a href="#about">about</a>
+  <a href="#spaces">spaces</a>
+  <a href="#loyalty">loyalty</a>
+  <a href="#footer">visit</a>
+  <a href="#reserve" class="btn btn-royal" style="font-size:14px;width:max-content;">reserve your table</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">deecaffee &nbsp;/&nbsp; est. bhopal</div>
+      <h1 class="hero-headline lowercase">slow moments.<em>bold taste.</em></h1>
+      <p class="hero-sub">crafted coffee, calm routine. every cup is slow-brewed, every table is unhurried — a quiet room built for royal blue mornings and deep espresso evenings.</p>
+      <div class="hero-cta-row">
+        <a href="#reserve" class="btn btn-royal">reserve your table</a>
+        <a href="#menu" class="btn">view the menu</a>
+      </div>
+    </div>
+    <div class="cup-stage">
+      <div class="cup-glow"></div>
+      <div class="cup-ring"></div>
+      <div class="cup-figure"><img src="{{IMG:hero-coffee-graphic}}" alt="royal blue latte, floating and rotating"></div>
+      <div class="cup-caption">royal blue latte — 360° pour</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-lines reveal">
+        <div class="eyebrow">our story</div>
+        <p class="about-line">we slow&#8209;brew with care.</p>
+        <p class="about-line">we source beans sustainably.</p>
+        <p class="about-line">we create space for your calm routine.</p>
+      </div>
+      <div class="about-images reveal">
+        <img class="tall" src="{{IMG:rooftop-terrace}}" alt="deecaffee rooftop terrace">
+        <img class="wide" src="{{IMG:cafe-lounge}}" alt="waffle and coffee, window seat">
+        <img class="wide" src="{{IMG:kulfi-closeup}}" alt="house dessert, close up">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">the menu</div>
+      <h2 class="section-title lowercase">what we pour, bake<br>&amp; plate.</h2>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-tab="coffee">coffee &amp; beverages</button>
+      <button class="menu-tab" data-tab="bakery">bakery &amp; snacks</button>
+      <button class="menu-tab" data-tab="specials">chef's specials</button>
+    </div>
+
+    <div class="menu-panel active" id="panel-coffee">
+      <div class="menu-list">
+        <div class="menu-item">
+          <img src="{{IMG:iced-drinks-apron}}" alt="royal blue latte">
+          <div>
+            <div class="menu-item-name">royal blue latte</div>
+            <div class="menu-item-desc">velvety espresso, cream swirl, bold finish.</div>
+          </div>
+          <div class="menu-item-price">₹ 240</div>
+        </div>
+        <div class="menu-item">
+          <img src="{{IMG:iced-drinks-apron}}" alt="zen matcha cold brew">
+          <div>
+            <div class="menu-item-name">zen matcha cold brew</div>
+            <div class="menu-item-desc">earthy green, chilled clarity, smooth calm.</div>
+          </div>
+          <div class="menu-item-price">₹ 260</div>
+        </div>
+        <div class="menu-item">
+          <img src="{{IMG:hero-coffee-graphic}}" alt="espresso bloom">
+          <div>
+            <div class="menu-item-name">espresso bloom</div>
+            <div class="menu-item-desc">deep roast, caramel notes, lingering warmth.</div>
+          </div>
+          <div class="menu-item-price">₹ 220</div>
+        </div>
+        <div class="menu-item">
+          <img src="{{IMG:mocktails}}" alt="garden spritz mocktails">
+          <div>
+            <div class="menu-item-name">garden spritz</div>
+            <div class="menu-item-desc">muddled mint, citrus, soda — an evening pour, zero proof.</div>
+          </div>
+          <div class="menu-item-price">₹ 280</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-bakery">
+      <div class="menu-list">
+        <div class="menu-item">
+          <img src="{{IMG:cafe-lounge}}" alt="salted caramel waffle">
+          <div>
+            <div class="menu-item-name">salted caramel waffle</div>
+            <div class="menu-item-desc">warm waffle, vanilla bean scoop, dark caramel drizzle.</div>
+          </div>
+          <div class="menu-item-price">₹ 320</div>
+        </div>
+        <div class="menu-item">
+          <img src="{{IMG:fruit-platter}}" alt="orchard fruit bowl">
+          <div>
+            <div class="menu-item-name">orchard bowl</div>
+            <div class="menu-item-desc">seasonal berries, mango, kiwi and grape, cut to order.</div>
+          </div>
+          <div class="menu-item-price">₹ 260</div>
+        </div>
+        <div class="menu-item">
+          <img src="{{IMG:tiramisu-cups}}" alt="espresso tiramisu cup">
+          <div>
+            <div class="menu-item-name">espresso tiramisu cup</div>
+            <div class="menu-item-desc">cocoa-dusted layers, mascarpone cream, dark chocolate shave.</div>
+          </div>
+          <div class="menu-item-price">₹ 290</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-specials">
+      <div class="menu-list">
+        <div class="menu-item">
+          <img src="{{IMG:butter-chicken}}" alt="royal butter chicken">
+          <div>
+            <div class="menu-item-name">royal butter chicken</div>
+            <div class="menu-item-desc">slow-simmered tomato cream, tandoori naan, saffron rice.</div>
+          </div>
+          <div class="menu-item-price">₹ 420</div>
+        </div>
+        <div class="menu-item">
+          <img src="{{IMG:steak-fries}}" alt="charred hanger steak">
+          <div>
+            <div class="menu-item-name">charred hanger steak</div>
+            <div class="menu-item-desc">soy-glazed, spring onion, peppercorn cream, hand-cut fries.</div>
+          </div>
+          <div class="menu-item-price">₹ 690</div>
+        </div>
+        <div class="menu-item">
+          <img src="{{IMG:rasmalai}}" alt="pistachio rasmalai">
+          <div>
+            <div class="menu-item-name">pistachio rasmalai</div>
+            <div class="menu-item-desc">saffron milk, cardamom, toasted pistachio and almond.</div>
+          </div>
+          <div class="menu-item-price">₹ 210</div>
+        </div>
+        <div class="menu-item">
+          <img src="{{IMG:kulfi-closeup}}" alt="malai kulfi">
+          <div>
+            <div class="menu-item-name">malai kulfi</div>
+            <div class="menu-item-desc">slow-churned, pistachio crown — the house closer.</div>
+          </div>
+          <div class="menu-item-price">₹ 180</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACES -->
+<section class="spaces" id="spaces">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">the room</div>
+      <h2 class="section-title lowercase">built for a<br>calm routine.</h2>
+    </div>
+    <div class="spaces-grid reveal">
+      <div class="main-shot">
+        <img src="{{IMG:rooftop-terrace}}" alt="deecaffee rooftop terrace at golden hour">
+        <span class="shot-tag">rooftop terrace</span>
+      </div>
+      <div class="side-col">
+        <div>
+          <img src="{{IMG:indoor-tacos}}" alt="deecaffee indoor seating">
+          <span class="shot-tag">indoor lounge</span>
+        </div>
+        <div>
+          <img src="{{IMG:cafe-lounge}}" alt="deecaffee window seat">
+          <span class="shot-tag">window seat</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">guests say</div>
+      <h2 class="section-title lowercase" style="color:var(--cream);">quiet praise,<br>often repeated.</h2>
+    </div>
+  </div>
+  <div class="review-grid reveal">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"the royal blue latte alone is worth the drive. the room doesn't rush you."</p>
+      <div class="review-who">— ananya r., regular since 2025</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"booked the rooftop for a birthday. the butter chicken and the sunset both delivered."</p>
+      <div class="review-who">— dev p., private booking</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"first café in the city that gets 'slow' right without being slow to serve."</p>
+      <div class="review-who">— meher k., weekday regular</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOYALTY + BLOG -->
+<section id="loyalty" style="padding:0;">
+  <div class="split-cta">
+    <div class="split-panel">
+      <div class="eyebrow">deecaffee circle</div>
+      <h3 class="lowercase">a loyalty program built for regulars.</h3>
+      <p>earn a bean for every ₹100 spent. unlock quiet perks as you climb.</p>
+      <div class="loyalty-tiers">
+        <span class="tier">seedling</span>
+        <span class="tier">roaster</span>
+        <span class="tier">royal blue</span>
+      </div>
+      <a href="#reserve" class="btn">join the circle</a>
+    </div>
+    <div class="split-panel royal">
+      <div class="eyebrow">from the journal</div>
+      <h3 class="lowercase">the deecaffee blog.</h3>
+      <p>notes on slow brewing, bean sourcing trips, and the people behind the counter.</p>
+      <a href="#" class="btn" style="border-color:var(--gold-soft);color:var(--cream);">read the journal</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="reserve">
+  <div class="container">
+    <div class="eyebrow">reserve</div>
+    <h2 class="lowercase">hold a table for your calm routine.</h2>
+    <form class="book-form" onsubmit="return handleBooking(event)">
+      <input type="text" placeholder="your name" required>
+      <input type="tel" placeholder="phone number" required>
+      <input type="date" required>
+      <select required>
+        <option value="" disabled selected>party size</option>
+        <option>1–2 guests</option>
+        <option>3–4 guests</option>
+        <option>5+ guests</option>
+      </select>
+      <button type="submit">reserve table</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">dee<span style="color:var(--gold-soft);">caffee</span></div>
+        <p style="max-width:280px;">a slow-brewed coffeehouse and kitchen — royal blue calm, deep espresso warmth.</p>
+        <div class="socials">
+          <a href="#" aria-label="instagram">ig</a>
+          <a href="#" aria-label="facebook">fb</a>
+          <a href="#" aria-label="youtube">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>visit</h4>
+        <p id="statusText" class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusLabel">checking hours…</span></p>
+        <p>mg road, near new market<br>bhopal, madhya pradesh</p>
+        <a href="tel:+910000000000">+91 00000 00000</a>
+        <iframe class="map-frame" loading="lazy" src="https://maps.google.com/maps?q=Bhopal,Madhya%20Pradesh&z=13&output=embed" title="deecaffee location map"></iframe>
+      </div>
+      <div class="footer-col">
+        <h4>hours</h4>
+        <div class="hours-row"><span>mon – fri</span><span>08:00 – 22:30</span></div>
+        <div class="hours-row"><span>sat – sun</span><span>08:00 – 23:30</span></div>
+        <p style="margin-top:14px;color:rgba(244,238,224,0.45);font-size:12px;">kitchen closes 30 min before closing.</p>
+      </div>
+      <div class="footer-col">
+        <h4>stay in the loop</h4>
+        <p>slow news, new beans, quiet events — once a month, nothing more.</p>
+        <form class="newsletter-form" onsubmit="return handleNewsletter(event)">
+          <input type="email" placeholder="your email" required>
+          <button type="submit">join &rarr;</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 deecaffee. all rights reserved.</span>
+      <span>privacy &nbsp;·&nbsp; terms &nbsp;·&nbsp; owner login</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  burgerBtn.addEventListener('click', ()=> mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+
+  // menu tabs
+  const tabs = document.querySelectorAll('.menu-tab');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // live open/closed status (IST-based simple logic)
+  function updateStatus(){
+    const now = new Date();
+    const day = now.getDay(); // 0 sun .. 6 sat
+    const hour = now.getHours() + now.getMinutes()/60;
+    const isWeekend = (day === 0 || day === 6);
+    const open = isWeekend ? 8 : 8;
+    const close = isWeekend ? 23.5 : 22.5;
+    const isOpen = hour >= open && hour < close;
+    const dot = document.getElementById('statusDot');
+    const label = document.getElementById('statusLabel');
+    if(isOpen){
+      dot.classList.remove('closed');
+      label.textContent = 'open now — closes ' + (isWeekend ? '11:30 pm' : '10:30 pm');
+    } else {
+      dot.classList.add('closed');
+      label.textContent = 'closed — opens 8:00 am';
+    }
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  function handleBooking(e){
+    e.preventDefault();
+    alert('thank you — your table request has been noted. (connect this form to email or a booking backend to go live.)');
+    e.target.reset();
+    return false;
+  }
+  function handleNewsletter(e){
+    e.preventDefault();
+    alert('you are on the list. (connect this form to Mailchimp / Google Sheets to go live.)');
+    e.target.reset();
+    return false;
+  }
+</script>
+</body>
+</html>
